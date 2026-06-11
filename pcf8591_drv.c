@@ -98,6 +98,14 @@ static int pcf8591_release(struct inode *inode, struct file *file)
     return 0;
 }
 
+/*
+ * read: 현재 선택된 채널의 ADC 값을 "CHn=value\n" 형식으로 반환한다.
+ *   file  → open된 /dev/pcf8591 파일 객체
+ *   buf   → 유저 프로그램이 값을 받을 버퍼 주소
+ *   count → 유저가 요청한 최대 바이트 수
+ *   ppos  → 파일 offset (0보다 크면 EOF 처리, cat의 무한 read 방지)
+ */
+
 static ssize_t pcf8591_read(struct file *file,
                             char __user *buf,
                             size_t count,
